@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ledger | Credora</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        Credora<span>.</span>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <a href="dashboard.html">
+            <span>⌂</span> Dashboard
+        </a>
+
+        <a href="customers.html">
+            <span>👥</span> Customers
+        </a>
+
+        <a href="sales.html">
+            <span>🧾</span> Sales
+        </a>
+
+        <a href="payments.html">
+            <span>💰</span> Payments
+        </a>
+
+        <a href="ledger.html" class="active">
+            <span>📒</span> Ledger
+        </a>
+
+        <a href="overdue.html">
+            <span>🔴</span> Overdue
+        </a>
+
+        <a href="reports.html">
+            <span>📈</span> Reports
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="settings.html">
+            ⚙ Settings
+        </a>
+
+        <a href="#" onclick="logout(); return false;">
+            ↪ Logout
+        </a>
+
+    </div>
+
+</aside>
+
+
+<main class="dashboard-main">
+
+    <header class="dashboard-header">
+
+        <div>
+            <h1>Customer Ledger</h1>
+            <p>View customer-wise credit and payment history.</p>
+        </div>
+
+    </header>
+
+
+    <section class="ledger-selector">
+
+        <div class="form-group">
+
+            <label for="customerSelect">
+                Select Customer
+            </label>
+
+            <select id="customerSelect">
+
+                <option value="">
+                    Select a customer
+                </option>
+
+            </select>
+
+        </div>
+
+    </section>
+
+
+    <section id="ledgerContent"
+             style="display:none;">
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">₹</div>
+
+                <div>
+                    <span>Total Credit</span>
+                    <h3 id="ledgerCredit">₹0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">↑</div>
+
+                <div>
+                    <span>Total Paid</span>
+                    <h3 id="ledgerPaid">₹0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">!</div>
+
+                <div>
+                    <span>Outstanding</span>
+                    <h3 id="ledgerOutstanding">₹0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-card ledger-card">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h3 id="ledgerCustomerName">
+                        Customer Ledger
+                    </h3>
+
+                    <p>
+                        Complete transaction history
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table class="data-table">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>DATE</th>
+                        <th>TYPE</th>
+                        <th>DESCRIPTION</th>
+                        <th>AMOUNT</th>
+                        <th>BALANCE</th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody id="ledgerTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <section id="ledgerEmpty"
+             class="dashboard-card ledger-empty">
+
+        <div class="empty-state">
+
+            📒 Select a customer to view their ledger.
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ledger.js"></script>
+
+</body>
+
+</html>

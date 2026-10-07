@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Settings | Credora</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="dashboard-layout">
+
+
+    <aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>Credora<span>.</span></h2>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <a href="dashboard.html">
+            <span>⌂</span>
+            Dashboard
+        </a>
+
+        <a href="customers.html">
+            <span>👥</span>
+            Customers
+        </a>
+
+        <a href="sales.html">
+            <span>🧾</span>
+            Sales
+        </a>
+
+        <a href="payments.html">
+            <span>💰</span>
+            Payments
+        </a>
+
+        <a href="ledger.html">
+            <span>📒</span>
+            Ledger
+        </a>
+
+        <a href="overdue.html">
+            <span>🔴</span>
+            Overdue
+        </a>
+        <a href="reports.html">
+            <span>📈</span>
+            Reports
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="settings.html" class="active">
+            <span>⚙</span>
+            Settings
+        </a>
+
+        <a href="#" onclick="logout(); return false;">
+            <span>↪</span>
+            Logout
+        </a>
+
+    </div>
+
+</aside>
+
+
+
+    <main class="dashboard-main">
+
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h1>Settings</h1>
+
+                <p>
+                    Manage your Credora account information.
+                </p>
+
+            </div>
+
+        </header>
+
+
+
+        <section class="content-card settings-card">
+
+            <div class="settings-profile">
+
+                <div class="profile-avatar" id="profileAvatar">
+                    C
+                </div>
+
+                <div>
+
+                    <h2 id="profileName">
+                        User
+                    </h2>
+
+                    <p id="profileEmail">
+                        email@example.com
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <hr>
+
+
+            <div class="settings-info">
+
+                <div class="settings-row">
+
+                    <span>
+                        Name
+                    </span>
+
+                    <strong id="settingName">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="settings-row">
+
+                    <span>
+                        Email
+                    </span>
+
+                    <strong id="settingEmail">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="settings-row">
+
+                    <span>
+                        Role
+                    </span>
+
+                    <strong id="settingRole">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="settings-row">
+
+                    <span>
+                        Business ID
+                    </span>
+
+                    <strong id="settingBusiness">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="settings-note">
+
+                <strong>
+                    Credora Account
+                </strong>
+
+                <p>
+                    Your account information is currently
+                    managed through the Credora authentication
+                    system.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/settings.js"></script>
+
+</body>
+
+</html>

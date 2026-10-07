@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Payments | Credora</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        Credora<span>.</span>
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+        <a href="dashboard.html">
+            <span>⌂</span>
+            Dashboard
+        </a>
+
+        <a href="customers.html">
+            <span>👥</span>
+            Customers
+        </a>
+
+        <a href="sales.html">
+            <span>🧾</span>
+            Sales
+        </a>
+
+        <a href="payments.html"
+           class="active">
+            <span>💰</span>
+            Payments
+        </a>
+
+        <a href="ledger.html">
+            <span>📒</span>
+            Ledger
+        </a>
+
+        <a href="overdue.html">
+            <span>🔴</span>
+            Overdue
+        </a>
+
+        <a href="reports.html">
+            <span>📈</span>
+            Reports
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <a href="settings.html">
+            ⚙ Settings
+        </a>
+
+        <a href="#"
+           onclick="logout(); return false;">
+            ↪ Logout
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="dashboard-main">
+
+
+    <!-- HEADER -->
+
+    <header class="dashboard-header">
+
+        <div>
+
+            <h1>Payments</h1>
+
+            <p>
+                Record and track customer payments.
+            </p>
+
+        </div>
+
+
+        <button class="primary-btn"
+                id="addPaymentBtn">
+
+            + Record Payment
+
+        </button>
+
+    </header>
+
+
+    <!-- SUMMARY -->
+
+    <section class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                ₹
+            </div>
+
+            <div>
+
+                <span>
+                    Total Payments
+                </span>
+
+                <h3 id="totalPayments">
+                    ₹0
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                #
+            </div>
+
+            <div>
+
+                <span>
+                    Payment Count
+                </span>
+
+                <h3 id="paymentCount">
+                    0
+                </h3>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- PAYMENTS -->
+
+    <section class="dashboard-card payments-page-card">
+
+        <div class="card-title">
+
+            <div>
+
+                <h3>
+                    Payment History
+                </h3>
+
+                <p>
+                    All payments recorded in Credora.
+                </p>
+
+            </div>
+
+
+            <input
+                type="text"
+                id="paymentSearch"
+                class="table-search"
+                placeholder="Search customer..."
+            >
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            PAYMENT ID
+                        </th>
+
+                        <th>
+                            CUSTOMER
+                        </th>
+
+                        <th>
+                            SALE
+                        </th>
+
+                        <th>
+                            DATE
+                        </th>
+
+                        <th>
+                            METHOD
+                        </th>
+
+                        <th>
+                            AMOUNT
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="paymentsTableBody">
+
+                    <tr>
+
+                        <td colspan="6"
+                            class="table-loading">
+
+                            Loading payments...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     PAYMENT MODAL
+========================= -->
+
+<div class="modal-overlay"
+     id="paymentModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2>
+                    Record Payment
+                </h2>
+
+                <p>
+                    Add a full or partial payment.
+                </p>
+
+            </div>
+
+
+            <button class="modal-close"
+                    id="closePaymentModal">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <form id="paymentForm">
+
+
+            <!-- SALE -->
+
+            <div class="form-group">
+
+                <label for="saleSelect">
+                    Credit Sale
+                </label>
+
+                <select id="saleSelect"
+                        required>
+
+                    <option value="">
+                        Select sale
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- OUTSTANDING -->
+
+            <div class="payment-outstanding"
+                 id="saleOutstanding">
+
+                Select a sale to see outstanding amount.
+
+            </div>
+
+
+            <!-- AMOUNT -->
+
+            <div class="form-group">
+
+                <label for="paymentAmount">
+                    Payment Amount
+                </label>
+
+                <input
+                    type="number"
+                    id="paymentAmount"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Enter amount"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div class="form-group">
+
+                <label for="paymentDate">
+                    Payment Date
+                </label>
+
+                <input
+                    type="date"
+                    id="paymentDate"
+                    required
+                >
+
+            </div>
+
+
+            <!-- METHOD -->
+
+            <div class="form-group">
+
+                <label for="paymentMethod">
+                    Payment Method
+                </label>
+
+                <select id="paymentMethod"
+                        required>
+
+                    <option value="">
+                        Select method
+                    </option>
+
+                    <option value="CASH">
+                        Cash
+                    </option>
+
+                    <option value="UPI">
+                        UPI
+                    </option>
+
+                    <option value="BANK_TRANSFER">
+                        Bank Transfer
+                    </option>
+
+                    <option value="CARD">
+                        Card
+                    </option>
+
+                    <option value="OTHER">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button type="button"
+                        class="secondary-btn"
+                        id="cancelPaymentBtn">
+
+                    Cancel
+
+                </button>
+
+
+                <button type="submit"
+                        class="primary-btn">
+
+                    Record Payment
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/payments.js"></script>
+
+</body>
+
+</html>

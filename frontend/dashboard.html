@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Credora</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        Credora<span>.</span>
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+        <a href="dashboard.html"
+           class="active">
+            <span>⌂</span>
+            Dashboard
+        </a>
+
+        <a href="customers.html">
+            <span>👥</span>
+            Customers
+        </a>
+
+        <a href="sales.html">
+            <span>🧾</span>
+            Sales
+        </a>
+
+        <a href="payments.html">
+            <span>💰</span>
+            Payments
+        </a>
+
+        <a href="ledger.html">
+            <span>📒</span>
+            Ledger
+        </a>
+
+        <a href="overdue.html">
+            <span>🔴</span>
+            Overdue
+        </a>
+        <a href="reports.html">
+            <span>📈</span>
+            Reports
+        </a>
+        <a href="settings.html">
+            <span>⚙️</span>
+            Settings
+        </a>
+
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <a href="#">
+            ⚙ Settings
+        </a>
+
+        <button id="logoutBtn">
+            ↪ Logout
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="dashboard-main">
+
+
+    <!-- TOP BAR -->
+
+    <header class="dashboard-header">
+
+        <div>
+
+            <h1>Dashboard</h1>
+
+            <p>
+                Here's what's happening with your business.
+            </p>
+
+        </div>
+
+
+        <div class="user-info">
+
+            <div class="user-avatar"
+                 id="userAvatar">
+                K
+            </div>
+
+            <div>
+
+                <strong id="userName">
+                    User
+                </strong>
+
+                <small id="userRole">
+                    Admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- WELCOME -->
+
+    <section class="welcome-card">
+
+        <div>
+
+            <p class="welcome-small">
+                OVERVIEW
+            </p>
+
+            <h2>
+                Good to see you,
+                <span id="welcomeName">
+                    User
+                </span> 👋
+            </h2>
+
+            <p>
+                Keep track of your customers, sales and payments
+                from one place.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- STAT CARDS -->
+
+    <section class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                ₹
+            </div>
+
+            <div>
+
+                <span>
+                    Total Credit
+                </span>
+
+                <h3 id="totalCredit">
+                    ₹0
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                ↑
+            </div>
+
+            <div>
+
+                <span>
+                    Total Paid
+                </span>
+
+                <h3 id="totalPaid">
+                    ₹0
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                !
+            </div>
+
+            <div>
+
+                <span>
+                    Outstanding
+                </span>
+
+                <h3 id="outstanding">
+                    ₹0
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                👥
+            </div>
+
+            <div>
+
+                <span>
+                    Customers
+                </span>
+
+                <h3 id="customerCount">
+                    0
+                </h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOWER SECTION -->
+
+    <section class="dashboard-grid">
+
+
+        <!-- RECENT TRANSACTIONS -->
+
+        <div class="dashboard-card transactions-card">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h3>
+                        Recent Transactions
+                    </h3>
+
+                    <p>
+                        Latest activity in your ledger
+                    </p>
+
+                </div>
+
+                <a href="#">
+                    View all
+                </a>
+
+            </div>
+
+
+            <div id="transactionsList"
+                 class="transactions-list">
+
+                <div class="empty-state">
+                    Loading transactions...
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- OVERDUE -->
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h3>
+                        Overdue
+                    </h3>
+
+                    <p>
+                        Payments that need attention
+                    </p>
+
+                </div>
+
+                <span class="danger-badge">
+                    Action
+                </span>
+
+            </div>
+
+
+            <div id="overdueList">
+
+                <div class="empty-state">
+                    Loading...
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

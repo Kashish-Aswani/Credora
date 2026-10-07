@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | Credora</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        Credora<span>.</span>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <a href="dashboard.html"><span>⌂</span> Dashboard</a>
+        <a href="customers.html"><span>👥</span> Customers</a>
+        <a href="sales.html"><span>🧾</span> Sales</a>
+        <a href="payments.html"><span>💰</span> Payments</a>
+        <a href="ledger.html"><span>📒</span> Ledger</a>
+        <a href="overdue.html"><span>🔴</span> Overdue</a>
+        <a href="reports.html" class="active"><span>📈</span> Reports</a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="settings.html">⚙ Settings</a>
+
+        <a href="#" onclick="logout(); return false;">
+            ↪ Logout
+        </a>
+
+    </div>
+
+</aside>
+
+
+<main class="dashboard-main">
+
+    <header class="dashboard-header">
+
+        <div>
+            <h1>Reports</h1>
+            <p>Overview of your credit business performance.</p>
+        </div>
+
+    </header>
+
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">₹</div>
+            <div>
+                <span>Total Credit Sales</span>
+                <h3 id="reportCredit">₹0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">↑</div>
+            <div>
+                <span>Total Payments</span>
+                <h3 id="reportPaid">₹0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">!</div>
+            <div>
+                <span>Outstanding</span>
+                <h3 id="reportOutstanding">₹0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔴</div>
+            <div>
+                <span>Overdue Amount</span>
+                <h3 id="reportOverdue">₹0</h3>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section class="dashboard-grid">
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+                <div>
+                    <h3>Business Summary</h3>
+                    <p>Current credit position</p>
+                </div>
+            </div>
+
+            <div class="report-row">
+                <span>Total Customers</span>
+                <strong id="reportCustomers">0</strong>
+            </div>
+
+            <div class="report-row">
+                <span>Total Sales</span>
+                <strong id="reportSalesCount">0</strong>
+            </div>
+
+            <div class="report-row">
+                <span>Total Payments</span>
+                <strong id="reportPaymentCount">0</strong>
+            </div>
+
+            <div class="report-row">
+                <span>Overdue Sales</span>
+                <strong id="reportOverdueCount">0</strong>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+                <div>
+                    <h3>Collection Status</h3>
+                    <p>Paid vs outstanding</p>
+                </div>
+            </div>
+
+            <div class="report-progress">
+
+                <div class="progress-label">
+                    <span>Collection Rate</span>
+                    <strong id="collectionRate">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div id="collectionBar"
+                         class="progress-bar">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="dashboard-card report-table-card">
+
+        <div class="card-title">
+
+            <div>
+                <h3>Sales Overview</h3>
+                <p>All credit sales recorded in Credora.</p>
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table class="data-table">
+
+                <thead>
+                <tr>
+                    <th>SALE ID</th>
+                    <th>CUSTOMER</th>
+                    <th>DATE</th>
+                    <th>TOTAL</th>
+                    <th>PAID</th>
+                    <th>OUTSTANDING</th>
+                </tr>
+                </thead>
+
+                <tbody id="reportSalesTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/reports.js"></script>
+
+</body>
+</html>
