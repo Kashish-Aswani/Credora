@@ -1,7 +1,9 @@
+
 const API_BASE_URL = "http://localhost:8080/api";
 
-
 async function apiRequest(endpoint, options = {}) {
+
+    const token = localStorage.getItem("credoraToken");
 
     const response = await fetch(
         API_BASE_URL + endpoint,
@@ -11,18 +13,19 @@ async function apiRequest(endpoint, options = {}) {
             headers: {
                 "Content-Type": "application/json",
 
+                ...(token
+                    ? { "Authorization": `Bearer ${token}` }
+                    : {}),
+
                 ...(options.headers || {})
             }
         }
     );
 
-
     const contentType =
         response.headers.get("content-type");
 
-
     let data;
-
 
     if (contentType &&
         contentType.includes("application/json")) {
@@ -35,7 +38,6 @@ async function apiRequest(endpoint, options = {}) {
 
     }
 
-
     if (!response.ok) {
 
         throw new Error(
@@ -45,7 +47,6 @@ async function apiRequest(endpoint, options = {}) {
         );
 
     }
-
 
     return data;
 }

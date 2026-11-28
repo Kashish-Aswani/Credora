@@ -1,8 +1,10 @@
+
 package com.credora.backend.service;
 
 import com.credora.backend.entity.User;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
@@ -12,14 +14,17 @@ import java.util.Date;
 @Service
 public class JwtService {
 
-    private static final String SECRET =
-            "CredoraSuperSecretKeyForJwtAuthentication2026";
+    @Value("${JWT_SECRET}")
+    private String secret;
+
+    private SecretKey getSigningKey() {
+        return Keys.hmacShaKeyFor(
+                secret.getBytes(StandardCharsets.UTF_8)
+        );
+    }
 
     private static final long EXPIRATION_TIME =
-            1000 * 60 * 60 * 24; // 24 hours
-
-    private final SecretKey secretKey =
-            Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
+            1000 * 60 * 60 * 24;
 
     public String generateToken(User user) {
 
@@ -33,14 +38,14 @@ public class JwtService {
                         new Date(System.currentTimeMillis()
                                 + EXPIRATION_TIME)
                 )
-                .signWith(secretKey)
+                .signWith(getSigningKey())
                 .compact();
     }
 
     public String extractEmail(String token) {
 
         return Jwts.parser()
-                .verifyWith(secretKey)
+                .verifyWith(getSigningKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload()
@@ -51,7 +56,7 @@ public class JwtService {
 
         try {
             Jwts.parser()
-                    .verifyWith(secretKey)
+                    .verifyWith(getSigningKey())
                     .build()
                     .parseSignedClaims(token);
 
