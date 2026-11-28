@@ -1,3 +1,4 @@
+
 package com.credora.backend.dto;
 
 public class RegisterRequest {
@@ -6,6 +7,7 @@ public class RegisterRequest {
     private String email;
     private String password;
     private String role;
+    private String businessName;
     private Long businessId;
 
     public String getName() {
@@ -38,6 +40,14 @@ public class RegisterRequest {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public String getBusinessName() {
+        return businessName;
+    }
+
+    public void setBusinessName(String businessName) {
+        this.businessName = businessName;
     }
 
     public Long getBusinessId() {

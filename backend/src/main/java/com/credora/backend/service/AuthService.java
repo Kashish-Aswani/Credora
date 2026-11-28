@@ -1,4 +1,5 @@
 package com.credora.backend.service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.credora.backend.entity.Business;
 import com.credora.backend.entity.User;
@@ -27,39 +28,57 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
+
+    @Transactional
     public User register(
             String name,
             String email,
             String password,
             String role,
+            String businessName,
             Long businessId) {
 
         if (userRepository.existsByEmail(email)) {
             throw new RuntimeException("Email already registered");
         }
 
-        Business business = businessRepository.findById(businessId)
-                .orElseThrow(() ->
-                        new RuntimeException("Business not found"));
+        String userRole = (role == null || role.isBlank())
+                ? "USER"
+                : role;
+
+        Business business;
+
+        if ("ADMIN".equalsIgnoreCase(userRole)) {
+
+            if (businessName == null || businessName.isBlank()) {
+                throw new RuntimeException("Business name is required");
+            }
+
+            business = new Business();
+            business.setBusinessName(businessName);
+            business.setOwnerName(name);
+            business.setEmail(email);
+
+            business = businessRepository.save(business);
+
+        } else {
+
+            business = businessRepository.findById(businessId)
+                    .orElseThrow(() ->
+                            new RuntimeException("Business not found"));
+        }
 
         User user = new User();
 
         user.setName(name);
         user.setEmail(email);
-
-        // Hash password before saving
         user.setPassword(passwordEncoder.encode(password));
-
-        if (role == null || role.isBlank()) {
-            user.setRole("USER");
-        } else {
-            user.setRole(role);
-        }
-
+        user.setRole(userRole);
         user.setBusiness(business);
 
         return userRepository.save(user);
     }
+
 
     public LoginResult login(String email, String password) {
 

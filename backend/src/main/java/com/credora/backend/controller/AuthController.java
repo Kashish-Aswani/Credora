@@ -26,6 +26,7 @@ public class AuthController {
                 request.getEmail(),
                 request.getPassword(),
                 request.getRole(),
+                request.getBusinessName(),
                 request.getBusinessId()
         );
     }
